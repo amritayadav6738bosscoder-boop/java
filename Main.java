@@ -1,45 +1,49 @@
-import java.util.*;
+public class Main {
+    private static class Node {
+        String url;
+        Node prev;
+        Node next;
 
-class MyStack{
-  int size, pos;
-  int [] arr;
-  MyStack(int size){
-    this.size = size;
-    this.pos = -1;
-    arr = new int[size];
-  }
-  void push(int num){
-    if(pos==size-1){
-      System.out.println("Stack is full");
-      return;
+        Node(String url) {
+            this.url = url;
+        }
     }
-    pos++;
-    arr[pos] = num;
-  }
-  int pop(){
-    if(pos==-1){
-      System.out.println("The stack is empty");
-      return -1;
+
+    private static class BrowserHistory {
+        private Node curr;
+
+        BrowserHistory(String homepage) {
+            curr = new Node(homepage);
+        }
+
+        void visit(String url) {
+            Node newNode = new Node(url);
+            newNode.prev = curr;
+            curr.next = newNode;
+            curr = newNode;
+        }
+
+        String back(int steps) {
+            while (steps > 0 && curr.prev != null) {
+                curr = curr.prev;
+                steps--;
+            }
+            return curr.url;
+        }
+
+        String forward(int steps) {
+            while (steps > 0 && curr.next != null) {
+                curr = curr.next;
+                steps--;
+            }
+            return curr.url;
+        }
     }
-    return arr[pos--];
-  }
-  int peek(){
-    if(pos==-1){
-      System.out.println("The stack is empty");
-      return -1;
+
+    public static void main(String[] args) {
+        BrowserHistory history = new BrowserHistory("homepage.com");
+        history.visit("example.com");
+        System.out.println(history.back(1));
+        System.out.println(history.forward(1));
     }
-    return arr[pos];
-  }
-  boolean empty(){
-    return pos==-1;
-  }
-}
-public class Main{
-  public static void main(String[] args){
-    MyStack st = new MyStack(5);
-    st.push(1); st.push(2); st.push(3);
-    System.out.println(st.pop());
-    System.out.println(st.peek());
-    System.out.println(st.empty());
-  }
 }
